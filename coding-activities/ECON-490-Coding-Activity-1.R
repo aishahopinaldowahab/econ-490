@@ -1,3 +1,4 @@
+AISHAH WAHAB / CWID: 846547453
 ################################################################################
 # ECON 490 Coding Activity 1: Introduction to R
 ################################################################################
@@ -65,14 +66,14 @@ swirl()
 # provided below. 
 
 
-
+q1.vector <- c(1, 3, 5, 7)
 
 
 # Use the mean() function to calculate the average value of the elements in your 
 # new q1.vector. 
 
 
-
+mean(q1.vector)
 
 
 # You can use the min() and max() function to identify the smallest and largest
@@ -80,7 +81,8 @@ swirl()
 # minimum and maximum values of q1.vector. 
 
 
-
+min(a1.vector)
+max(q1.vector)
 
 
 ################################################################################
@@ -91,7 +93,8 @@ swirl()
 # provided below. Save this sequence as q2.vector, then print your new vector.
 
 
-
+q2.vector <- 0:50
+q2.vector
 
 
 # Let's create a new vector from 0 to 50 with increments of 0.5 using the seq()
@@ -99,13 +102,13 @@ swirl()
 # this, you can just assign q2.vector to your new output below). 
 
 
-
+q2.vector <- seq(0, 50, by = 0.5)
 
 
 # Use the length() function to check how many elements are in your q2.vector. 
 
 
-
+length(q2.vector)
 
 
 # We can use the quantile() function to calculate percentiles of our q2.vector. 
@@ -118,7 +121,7 @@ quantile(q2.vector, 0.5)
 # In the space below, calculate the 10th and 90th percentiles of q2.vector: 
 
 
-
+quantile(q2.vector, c(0.1, 0.9))
 
 
 ################################################################################
@@ -137,7 +140,7 @@ q3.vector
 # greater than or equal to 2. Save this new vector as q3.test. 
 
 
-
+q3.test <- q3.vector >= 2
 
 
 # Use length() to check your new q3.test vector (the length should equal 25). 
@@ -145,7 +148,8 @@ q3.vector
 # in q3.test. 
 
 
-
+length(q3.test)
+table(q3.test)
 
 
 # Thus far, we've created numeric and logical vectors. We can also create 
@@ -161,7 +165,7 @@ q3.char
 # q3.char & "homework" with each element separated by a space (using sep = " ").
 
 
-
+paste(q3.char, "homework", sep = " ")
 
 
 # Finally, we can use the str() function to learn about the structure of the 
@@ -174,7 +178,8 @@ str(q3.char)
 # q3.vector and q3.test vectors: 
 
 
-
+str(q3.vector)
+str(q3.test)
 
 
 ################################################################################
@@ -192,7 +197,7 @@ q4.income <- c(15, 17, 25, 30, NA, 12, NA, 32, 17, NA)
 # whether each individual response in q4.income is missing or not: 
 
 
-
+q4.missing <- is.na(q4.income)
 
 
 # Your new q4.missing vector should have a length of 10, with each element being
@@ -203,14 +208,14 @@ q4.income <- c(15, 17, 25, 30, NA, 12, NA, 32, 17, NA)
 # missing and non-missing values of income:
 
 
-
+table(q4.missing)
 
 
 # Use the mean() function to calculate the proportion of TRUE elements in our 
 # q4.missing. NOTE: Remember that for logical vectors, TRUE = 1 and FALSE = 0. 
 
 
-
+mean(q4.missing)
 
 
 # Let's see what happens when we try to calculate summary statistics with 
@@ -229,7 +234,7 @@ mean(q4.income, na.rm = TRUE)
 # times for each of the 3 percentile values, try using c(0.1, 0.5, 0.9). 
 
 
-
+quantile(q4.income, c(0.1, 0.5, 0.9), na.rm = TRUE
 
 
 ################################################################################
