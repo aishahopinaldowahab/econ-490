@@ -29,7 +29,8 @@ library(tidyverse)
 # NOTE: Make sure you've run the line above before starting with the questions!
 
 
-
+Aishah Wahab
+CWID: 846547453
 ################################################################################
 #
 # State-by-Year Housing Data Set for this Activity
@@ -158,13 +159,18 @@ str(west.coast$post.2014)
 
 # NOTE: The levels here are now the 0 and 1 values created by ifelse() and our
 # new factor variable labels should be "Yes" (for 1) and "No" (for 0).
-
+west.coast <- west.coast %>%
+mutate(post.2014.factor =
+       factor(post.2014,
+              levels = c(0,1),
+              labels = ("No", "Yes")))
 
 
 # After creating post.2014.factor, use the is.factor() function to confirm that
 # it's been coded correctly as a factor variable. Then, use table() to check how
 # many observations are before / after 2014. 
-
+is.factor(west.coast$post.2014.factor)
+table(west.coast$post.2014.factor
 
 
 ################################################################################
@@ -230,7 +236,9 @@ mean.value <- c(12, 48, 281) %>%
 # In the space provided below, use the select() function to pick out just the
 # zhvi home value column from our west.coast data set. Then, use %>% to send
 # this variable to the summary() function:
-
+west.coast %>%
+      select(zhvi_home_value) %>%
+      summary()
 
 
 
@@ -254,7 +262,13 @@ filter(housing.data, year >= 2016 & year <= 2018) %>%
 # HINT: Remember from Coding Activity 2 and your Introduction to Tidyverse guide
 # that you can use summarize() once and include two separate min() / max() 
 # calculations. 
-
+housing.data %>%
+      filter(state_name == "Arizona',
+year >= 2010, year <= 2020) %>%
+summarize(
+min_price = min(zhvi_home_value),
+max_price = max(zhvi_home_value)
+)
 
 
 ################################################################################
@@ -279,13 +293,17 @@ group_by(west.coast, state.name.factor) %>%
 # In the space provided below, group our west.coast data set by post.2014.factor
 # and then calculate the median value of home values (using the summarize()
 # function). Your output should produce two separate values:
-
+west.coast %>%
+             group_by(post.2014.factor) %>%
+             summarize(median_price = median(zhvi_home_value))
 
 
 # Next, group the west.coast data set by year, and report the average home value
 # for each year (meaning, you should have a single average for each year, 
 # calculated across all 3 states for that year): 
-
+west.coast %>%
+             group_by(year) %>%
+             summarize(mean_home_value = mean(zhvi_home_value))
 
 
 ################################################################################
@@ -329,14 +347,26 @@ round(q4.model$p.value, 3) # Using round() with the 3 option gives us 3 decimals
 
 # In the space provided below, use the q4.model output stored above to calculate
 # the average home prices in each state in our sample (CA, OR, and WA). 
-
+state_means <- tibble(
+  state = c("CA", "OR", "WA"),
+  mean_zhvi_home_value = c(mean_ca, mean_or, mean_wa)
+  )
+             state_means
 
 
 # Finally, in the space provided below, run a regression using lm_robust() with
 # home prices as our outcome variable and post.2014.factor as the explanatory
 # variable. Are average prices higher before or after 2014? Is the coefficient
 # statistically significant? 
-
+library(estimatr)
+q4.post <- lm_robust(zhvi_home_value ~ post.2014.factor, data = west.coast)
+summary(q4.post)
+             round(q4.post$p.value, 3)
+Average home prices are higher after 2014 in the lm_robust(zhvi_home_value ~ 
+                                                           post.2014.factor)
+regression because the coefficient on post.2014.factor = Yes is positive,
+meaning 2015+ has higher prices than 2014 and earlier). That coefficient is
+also statistically significant since its p-value is below 0.05.
 
 
 ################################################################################
