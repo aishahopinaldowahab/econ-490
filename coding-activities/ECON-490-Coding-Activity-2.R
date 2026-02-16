@@ -83,7 +83,8 @@ library(tidyverse)
 # Canvas.
 
 
-
+Aishah Wahab
+CWID: 846547453
 ################################################################################
 # Question 1: Swirl Review
 ################################################################################
@@ -113,7 +114,7 @@ q1.vector[!is.na(q1.vector)]
 # 6th elements of q1.vector: 
 
 
-
+q1.vector[4:6]
 
 
 # Using logical operators, subset q1.vector to only elements with values in
@@ -121,14 +122,14 @@ q1.vector[!is.na(q1.vector)]
 # multiple logical conditions using & (AND) and | (OR).
 
 
-
+q1.vector[q1.vector >= 500 & q1.vector <= 1000 & !is.na(q1.vector)]
 
 
 # Using logical operators, subset q1.vector to only elements with values that 
 # are either LESS than 500 or GREATER than 1000. Make sure to omit any NAs. 
 
 
-
+q1.vector[q1.vector < 500 | q1.vector > 1000 & !is.na(q1.vector)]
 
 
 # Use the mean() function to calculate the average value of the non-missing 
@@ -136,7 +137,7 @@ q1.vector[!is.na(q1.vector)]
 # answer (meaning, your answer should not be NA). 
 
 
-
+mean(q1.vector, na.rm = TRUE)
 
 
 ################################################################################
@@ -192,10 +193,11 @@ summarize(acs.data,
 #   - The mean value
 #   - The median value
 #   - The minimum and maximum values
-
-
-
-
+summarize(acs.data,
+          mean_age = mean(age),
+          median_age = median(age),
+          min_age = min(age),
+          max_age = max(age))
 
 # We can also save the output from summarize as a new object. In the example
 # below, we'll save the summary stats we created above as a new object named
@@ -217,7 +219,12 @@ summary.stats
 #   - The median
 #   - The standard deviation
 #   - The 10th and 90th percentiles
-
+income.stats <- summarize(acs.data,
+                          median_income = median(hhincome),
+                          sd_income = sd(hhincome),
+                          p10_income = (quantile(hhincome, probs = 0.10),
+                          p90_income = quantile(hhincome, probs = 0.90))
+income.stats
 
 
 
@@ -246,7 +253,7 @@ rm(new.data.frame)
 # Console window. 
 
 
-
+select(acs.data, age, education)
 
 
 # One last note on select() - if you want to remove a column from your data 
@@ -280,7 +287,8 @@ table(renter.data$renter)
 # only includes observations who are employed. 
 
 
-
+rm(renter.data)
+subset.data <- filter(acs.data, employed == 1)
 
 
 # You can combine multiple logical criteria using the & ("and") and | ("or")
@@ -289,7 +297,7 @@ table(renter.data$renter)
 # years old. You don't need to save this output - just print it in the console. 
 
 
-
+filter(acs.data, employed == 0 & age > 39)
 
 
 ################################################################################
@@ -323,7 +331,7 @@ names(acs.data)
 # this new to our existing acs.data data frame. 
 
 
-
+acs.data <- mutate(acs.data, log.hhincome = log(hhincome))
 
 
 # In the space provided below, use the mutate() and ifelse() functions to create
@@ -332,7 +340,8 @@ names(acs.data)
 # everyone else. Save this new variable to your existing acs.data data frame.
 
 
-
+acs.data <- mutate(acs.data,
+                   working.renter = ifelse(renter == 1 & employed == 1, 1, 0))
 
 
 ################################################################################
@@ -408,14 +417,14 @@ acs.data <- select(acs.data, -residuals)
 # Save your output as q6.model.
 
 
-
+q6.model <- lm(hhincome ~ employed + age, data = acs.data)
 
 
 # In the space provided below, use the summary() function to print the results
 # of your regression above. 
 
 
-
+summary(q6.model)
 
 
 # We can use the str() function to learn about the structure of our new lm()
@@ -423,8 +432,8 @@ acs.data <- select(acs.data, -residuals)
 # (aka predicted) values of hhincome from our model (see the example above 
 # for how to access fitted values). 
 
-
-
+str(q6.model)
+fitted(q6.model)
 
 
 # After running the regression above, we can use our estimated coefficients to
@@ -452,7 +461,8 @@ prediction.30
 # the formula above with age set to 31. 
 
 
-
+names(prediction.31) <- "Predicted Household Income for 31-Year-Olds"
+prediction.31
 
 
 # In the space provided below, calculate the difference between your prediction
@@ -461,7 +471,8 @@ prediction.30
 # compare to the estimated age coefficient? 
 
 
-
+prediction.diff <- prediction.31 - prediction.30
+prediction.diff
 
 
 ################################################################################
